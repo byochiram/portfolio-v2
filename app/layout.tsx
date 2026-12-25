@@ -29,7 +29,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = (() => {
   const siteUrl = new URL(SITE_URL);
-  const socialImage = new URL("/og.9d9d609e.jpg", siteUrl).toString();
+  const socialImage = new URL("/og.64efcd59.jpg", siteUrl).toString();
 
   return {
     metadataBase: siteUrl,
