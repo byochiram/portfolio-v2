@@ -19,7 +19,7 @@ const franklin = localFont({
 
 const TITLE = "Rosidah Rahmati · Portfolio";
 const DESCRIPTION =
-  "Software engineer who builds web systems end to end, from requirements and database design to testing and user training.";
+  "Software engineer who builds web systems end to end, from requirements to handover.";
 
 export const viewport: Viewport = {
   width: "device-width",
