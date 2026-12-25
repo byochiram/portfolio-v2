@@ -3,7 +3,7 @@
 import { KeyboardEvent, MouseEvent, useRef, useState } from "react";
 import Image from "next/image";
 
-type GalleryProps = { title: string; shots: string[]; captions?: string[]; fictional?: boolean };
+type GalleryProps = { title: string; shots: string[]; captions?: string[]; fictional?: string };
 
 /**
  * Numbered thumbnails; a click opens the full screen. Captions are not printed
@@ -33,7 +33,7 @@ export default function Gallery({ title, shots, captions, fictional }: GalleryPr
     <>
       {/* Company screens: said once above the thumbnails, and again on every enlarged screen. */}
       {fictional ? (
-        <p className="gallery__note">Shown with permission. Names, customers and job orders are fictional.</p>
+        <p className="gallery__note">{fictional}</p>
       ) : null}
       <ul className={shots.length === 1 ? "gallery gallery--single" : "gallery"}>
         {shots.map((shot, index) => (

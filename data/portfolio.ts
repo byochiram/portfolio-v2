@@ -56,8 +56,9 @@ export type Project = {
   captions?: string[];
   /** Shown when a project cannot simply be opened in a browser. */
   access?: string;
-  /** The screens hold made-up data; the gallery and its viewer say so. */
-  fictionalData?: boolean;
+  /** The screens hold made-up data: this line sits above the gallery, and its viewer
+   *  marks every screen as fictional. */
+  fictionalData?: string;
   /** Only for the Selected work panels on the home page. */
   feature?: {
     /** Short label above the title, such as the system's internal name. */
@@ -247,7 +248,7 @@ export const portfolio = {
         },
       ],
       access: "Shown with permission. Names, customers and job orders in the screens are fictional.",
-      fictionalData: true,
+      fictionalData: "Shown with permission. Names, customers and job orders are fictional.",
     },
     {
       slug: "production-tracking",
@@ -322,7 +323,7 @@ export const portfolio = {
         },
       ],
       access: "Shown with permission. Names, customers and job orders in the screens are fictional.",
-      fictionalData: true,
+      fictionalData: "Shown with permission. Names, customers and job orders are fictional.",
     },
     {
       slug: "tempus-auctions",
@@ -661,7 +662,8 @@ export const portfolio = {
       ],
       diagram: "sipp",
       access:
-        "Internal government system, not open to the public. The screenshots are the only view.",
+        "Internal government system, not open to the public. The screenshots are the only view, and the names and participant data in them are fictional.",
+      fictionalData: "Names and participant data in these screens are fictional.",
     },
     {
       slug: "todo-app",
