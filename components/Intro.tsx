@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 
-const greetings = ["HALO.", "HELLO.", "BONJOUR.", "こんにちは."];
+// Her own language first, then two spoken around Batam, and the page's language last.
+const greetings = ["HALO.", "你好.", "こんにちは.", "HELLO."];
 
 /**
  * Four quick greetings before the page (about 1.5 seconds), once per browser session. The

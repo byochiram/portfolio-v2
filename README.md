@@ -11,7 +11,7 @@ Portfolio of Rosidah Rahmati, live at https://kakros.id. Next.js; one static pag
   the dialog while the content under them scrolls. Its address is `/#case-<slug>`, so a link to a
   case can be shared, and the browser's Back button closes it.
 - Games have a case too, plus a Play link that opens the game in a new tab.
-- On a first visit a short greeting curtain (nine languages) plays once per browser
+- On a first visit a short greeting curtain (four languages) plays once per browser
   session (`components/Intro.tsx`); a direct link to a case skips it.
 - The navigation bar floats at the top and underlines the section being read; on
   screens up to 760px wide it folds into a menu button.
