@@ -1,6 +1,7 @@
-export type Skill = {
+export type SkillGroup = {
   name: string;
-  short: string;
+  /** Leave `logo` out for skills that have no mark of their own. */
+  items: { name: string; logo?: string }[];
 };
 
 /** One phase of the delivery process, and what was actually produced in it. */
@@ -16,20 +17,28 @@ export type Metric = {
 };
 
 export type Project = {
+  /** Case address on the page: /#case-<slug>. */
+  slug: string;
   title: string;
-  subtitle: string;
+  /** One or two sentences for the home page and the top of the case page. */
+  summary: string;
+  /** "nov" puts the project under Work; everything else goes in Other projects. */
+  group?: "nov";
+  /** Image for the home page and case page. Falls back to previewUrl. */
+  cover?: string;
+  /** Context under the title in the case: who it was for, or what kind of work.
+      Left out when it would only repeat the role or the problem. */
+  subtitle?: string;
+  /** What it is, in a sentence or two. The case shows it only when there is no problem. */
   description: string;
   bullets: string[];
   tags: string[];
   liveUrl: string;
   repoUrl: string;
-  visual: "auction" | "academic" | "training" | "game" | "data";
   previewUrl: string;
   screenshots?: string[];
   kind: "Web App" | "Game" | "Data";
-  badge?: string;
   gameUrl?: string;
-  gameIcon?: string;
 
   // Case-study fields. Present on the documented projects; the modal degrades
   // gracefully to a short overview when they are absent.
@@ -41,77 +50,293 @@ export type Project = {
   metrics?: Metric[];
   process?: ProcessStep[];
   diagram?: "tempus" | "sigma" | "sipp";
+  /** Who uses the system. */
+  usedBy?: string;
+  /** Alt text for `screenshots`, in the same order. Not shown on screen. */
+  captions?: string[];
   /** Shown when a project cannot simply be opened in a browser. */
   access?: string;
+  /** Only for the Selected work panels on the home page. */
+  feature?: {
+    /** Short label above the title, such as the system's internal name. */
+    label: string;
+    /** One line on what changed for the people using it. */
+    headline: string;
+    /** What the work covered, as short words under the figure. */
+    scope: string[];
+    /** A phone screenshot laid over the main one. */
+    phone?: { src: string; width: number; height: number };
+  };
 };
 
 export const portfolio = {
   name: "Rosidah Rahmati",
-  /** Two letters, used on the lanyard pass as RR—26. */
-  initials: "RR",
-  /** Header wordmark, matching the kakros.id domain the site is deployed on. */
   brand: "KakRos",
-  role: "Software Developer",
-  tagline:
-    "I enjoy building practical software projects — from web-based systems to data-driven solutions. Fresh graduate from Informatics, Diponegoro University with a passion for clean code and real-world problem solving.",
-  location: "Batam, Indonesia",
+  role: "Software Engineer",
+  /** The hero has no tagline: the name is the heading and this photo says the rest. */
+  /** One photo, twice. `wide` is for laptops: a medium shot (head to mid
+   *  thigh, eyes on the upper third) for the photo panel on the right.
+   *  `tall` is for phones, where it fills the screen behind the name. */
+  heroPhoto: {
+    wide: { src: "/photos/at-nov-medium.bd11dcdc.webp", width: 1215, height: 1430 },
+    tall: { src: "/photos/at-nov-tall.ae345a2e.webp", width: 1125, height: 1600 },
+    alt: "Rosidah in her NOV work uniform at the NOV XL Systems office.",
+  },
   email: "rosidah.career@gmail.com",
-  availability: "Open to entry-level IT opportunities",
-  gpa: "3.85 / 4.00",
-  university: "Diponegoro University",
-  major: "Informatics",
-  studyPeriod: "Aug 2022 — 4 Mar 2026",
-  studyDuration: "3 years 6 months",
-  graduationDate: "4 March 2026",
+  cv: "/Rosidah-Rahmati-CV.pdf",
+  education: {
+    title: "Informatics, Diponegoro University",
+    period: "Aug 2022 to Mar 2026",
+    gpa: "3.85",
+  },
   social: {
     github: "https://github.com/byochiram",
     linkedin: "https://www.linkedin.com/in/rosidah-rahmati/",
-    email: "mailto:rosidah.career@gmail.com",
   },
-  about: [
-    "I graduated with a Bachelor's degree in Informatics from Diponegoro University on 4 March 2026, completing my study in 3 years and 6 months with a GPA of 3.85/4.00.",
-    "Most of my hands-on experience comes from building web-based systems through academic projects, internship work, and thesis development. Those experiences shaped my understanding of application flow, database structure, and practical software development.",
-    "I'm interested in entry-level technology roles where I can contribute to software development, cloud implementation, and data-related projects.",
-  ],
+  /** Tools only, each one used in a project shown on the page. Practices such
+   *  as requirements and user training show in the cases instead. */
   skills: [
-    { name: "Laravel", short: "LV" },
-    { name: "PHP", short: "PH" },
-    { name: "TypeScript", short: "TS" },
-    { name: "JavaScript", short: "JS" },
-    { name: "React", short: "R" },
-    { name: "MySQL", short: "MY" },
-    { name: "Tailwind CSS", short: "TW" },
-    { name: "Bootstrap", short: "BS" },
-    { name: "Git", short: "G" },
-    { name: "GitHub", short: "GH" },
-    { name: "REST APIs", short: "API" },
-    { name: "Blade", short: "BL" },
-    { name: "HTML / CSS", short: "HC" },
-    { name: "Python", short: "PY" },
-    { name: "Figma", short: "FG" },
-    { name: "Oracle Cloud", short: "OC" },
-    { name: "Nginx", short: "NX" },
-    { name: "Postman", short: "PM" },
-    { name: "SQL", short: "SQL" },
-    { name: "Database Design", short: "DB" },
-  ] satisfies Skill[],
+    {
+      name: "Languages",
+      items: [
+        { name: "PHP", logo: "/logos/php.svg" },
+        { name: "JavaScript", logo: "/logos/javascript.svg" },
+        { name: "TypeScript", logo: "/logos/typescript.svg" },
+        { name: "Python", logo: "/logos/python.svg" },
+        { name: "SQL", logo: "/logos/sql.svg" },
+      ],
+    },
+    {
+      name: "Frameworks",
+      items: [
+        { name: "Laravel", logo: "/logos/laravel.svg" },
+        { name: "React", logo: "/logos/react.svg" },
+        { name: "Next.js", logo: "/logos/next-js.svg" },
+        { name: "Django", logo: "/logos/django.svg" },
+        { name: "Express", logo: "/logos/express-js.svg" },
+      ],
+    },
+    {
+      name: "UI & design",
+      items: [
+        { name: "Tailwind CSS", logo: "/logos/tailwind-css.svg" },
+        { name: "Bootstrap", logo: "/logos/bootstrap.svg" },
+        { name: "Figma", logo: "/logos/figma.svg" },
+      ],
+    },
+    {
+      name: "Databases",
+      items: [
+        { name: "MySQL", logo: "/logos/mysql.svg" },
+        { name: "PostgreSQL", logo: "/logos/postgresql.svg" },
+        { name: "SQLite", logo: "/logos/sqlite.svg" },
+        { name: "Supabase", logo: "/logos/supabase.svg" },
+      ],
+    },
+    {
+      name: "APIs & tests",
+      items: [
+        { name: "REST APIs", logo: "/logos/rest-api.svg" },
+        { name: "Postman", logo: "/logos/postman.svg" },
+        { name: "Pest", logo: "/logos/pest.svg" },
+        { name: "Midtrans", logo: "/logos/midtrans.png" },
+        { name: "Duitku", logo: "/logos/duitku.png" },
+      ],
+    },
+    {
+      name: "Data",
+      items: [
+        { name: "Pandas", logo: "/logos/pandas.svg" },
+        { name: "scikit-learn", logo: "/logos/scikit-learn.svg" },
+        { name: "Streamlit", logo: "/logos/streamlit.svg" },
+        { name: "Power BI", logo: "/logos/power-bi.svg" },
+      ],
+    },
+    {
+      name: "Deployment",
+      items: [
+        { name: "Git", logo: "/logos/git.svg" },
+        { name: "Docker", logo: "/logos/docker.svg" },
+        { name: "Nginx", logo: "/logos/nginx.svg" },
+        { name: "Vercel", logo: "/logos/vercel.svg" },
+        { name: "Oracle Cloud", logo: "/logos/oracle-cloud.svg" },
+      ],
+    },
+  ] satisfies SkillGroup[],
   projects: [
     {
-      title: "Tempus Auctions",
-      subtitle: "PT. Tempus Collective Indonesia — Thesis Project",
+      slug: "quality-inspection",
+      title: "Quality Inspection",
+      group: "nov",
+      summary:
+        "Inspectors fill in every check on a tablet or phone, and each sheet still prints like its paper original.",
+      subtitle: "QAAPP, for the Quality team at NOV XL Systems",
+      feature: {
+        label: "QAAPP · Quality team",
+        headline: "Inspectors fill in every check on a tablet or phone, and each sheet still prints like its paper original.",
+        scope: ["Inspection forms", "Link to production", "Sign-off and change log", "Paper-identical print", "Rules in the database"],
+        phone: { src: "/projects/quality/joint-form-phone.42396ba0.webp", width: 760, height: 1645 },
+      },
       description:
-        "A web-based auction platform built as an undergraduate thesis project to extend Tempus Collective's fixed-price sales model into an online bidding system.",
+        "An inspection system that replaces the Quality team's paper forms. Inspectors record every joint, connector and protector on a tablet or phone, an admin checks the sheet, and each sheet still prints like the paper original.",
       bullets: [
-        "Built an end-to-end auction flow from catalog browsing to winner transaction",
-        "Delivered workflows across 4 roles: Guest, Bidder, Admin, and Superadmin",
-        "Engineered anti-sniping logic, bid validation, email verification, and winner transactions",
+        "Job orders, joints and protectors come from the production database over a read-only connection, so inspectors only enter what they measure",
+        "Both ends of a joint side by side, with Accept and Reject, laid out for tablets and phones",
+        "Each sheet prints and exports in the layout of its paper form, so the paper archive keeps working",
+        "Sign-off by initials, with an extra check on the forms that require one, and a change log of who changed what, when and why",
+        "Key rules enforced in the database, so a bug in the app cannot bypass them",
+        "Choice lists and value ranges that admins can change without new code",
+      ],
+      tags: ["Laravel", "React", "TypeScript", "PostgreSQL"],
+      liveUrl: "#",
+      repoUrl: "#",
+      previewUrl: "/projects/quality/dashboard.bbfe245d.webp",
+      screenshots: [
+        "/projects/quality/dashboard.bbfe245d.webp",
+        "/projects/quality/job-orders.4cc8c19c.webp",
+        "/projects/quality/bjo-detail.f386fe53.webp",
+        "/projects/quality/joint-form.050f3905.webp",
+        "/projects/quality/joint-form-phone.42396ba0.webp",
+        "/projects/quality/change-log.0d947ef5.webp",
+      ],
+      captions: [
+        "Dashboard: drafts to continue, sheets waiting for a check, and what each shift filled in.",
+        "Job orders pulled from production, filtered by number, customer, process or status.",
+        "One job order: its forms, the progress of each, and the sheet behind it.",
+        "Filling in a joint: both ends side by side. Values that came from production are marked.",
+        "The same form on a phone.",
+        "Change log: every correction with who made it, when and why.",
+      ],
+      kind: "Web App",
+      role: "End to end, from requirements to handover",
+      problem:
+        "Inspection ran on paper, with a different form for each kind of check, each with its own measurements and accepted ranges. Job order and joint data that already existed in the production system was copied by hand, two shifts worked on the same job orders, and a correction on paper left no clear trace.",
+      solution:
+        "One app for the whole inspection, from finding the job order to the printed sheet:",
+      metrics: [{ value: "24", label: "paper forms, now one app" }],
+      hardPart: {
+        title: "Production data did not mean what it seemed to",
+        body: "A column named after protectors actually pointed to a different table. Trusting the name would have put the wrong protector number on an inspection sheet, with no error to warn anyone. So I traced what each column links to instead of guessing from its name, and added a test that fails if a column the app reads is renamed or removed.",
+      },
+      process: [
+        {
+          phase: "Learn the inspection",
+          did: "Asked how each form is filled in, what is measured by hand, what already exists in production and which forms depend on each other, then watched inspections on the floor.",
+        },
+        {
+          phase: "Turn 24 forms into data",
+          did: "Each paper form became fields, choice lists and accepted ranges, stored as data rather than hard-coded.",
+        },
+        {
+          phase: "Connect to production",
+          did: "Read job orders, joints and protectors from the production database with an account that cannot write.",
+        },
+        {
+          phase: "Build the sheets",
+          did: "Forms for tablets and phones, sign-off by initials, the change log, and printing in each paper form's layout.",
+        },
+        {
+          phase: "Test against real cases",
+          did: "Turned real inspection cases into automated tests (Pest).",
+        },
+        {
+          phase: "Hand over",
+          did: "Trained 7 inspectors across 2 shifts and handed the app over to the Quality team.",
+        },
+      ],
+      access: "Shown with permission. Names, customers and job orders in the screens are fictional.",
+    },
+    {
+      slug: "production-tracking",
+      title: "Production System",
+      group: "nov",
+      summary:
+        "New and rebuilt modules in a production system operators use every shift.",
+      subtitle: "PRODUCE, for the production team at NOV XL Systems",
+      feature: {
+        label: "PRODUCE · Production team",
+        headline: "New and rebuilt modules in a system operators use every shift.",
+        scope: ["Job Operation (new)", "Tracking Hours", "Connectors", "Rework and scrap", "Operator form"],
+      },
+      description:
+        "New features for the threading and welding production system. Operators record work per joint on tablets beside the machines, and supervisors follow hours, progress and rejects per job order.",
+      bullets: [
+        "Job Operation (new): the operations of each job order, and for each one whether its hours come from operator start and stop or from quantity times cycle time",
+        "Tracking Hours (rebuilt): a recap per job order and per operation, with reject status and Excel export",
+        "Connectors: the threading and welding flows, with checks for duplicate numbers and a tracking view",
+        "Rework and scrap: a decision for each rejected joint, with the output recalculated and every pass kept in the history",
+        "Operator form: rebuilt for the tablets beside the machines",
+      ],
+      tags: ["Python", "Django", "PostgreSQL", "Bootstrap"],
+      liveUrl: "#",
+      repoUrl: "#",
+      previewUrl: "/projects/production/tracking-hours.7063d7d9.webp",
+      screenshots: [
+        "/projects/production/tracking-hours.7063d7d9.webp",
+        "/projects/production/job-operation.b8d5112c.webp",
+        "/projects/production/connector-tracking.ab850bb4.webp",
+        "/projects/production/operator-form.e6dd73aa.webp",
+        "/projects/production/rework-scrap.1e536083.webp",
+        "/projects/production/finish-shift.5a02e982.webp",
+      ],
+      captions: [
+        "Tracking Hours: total hours of a job order, split by operation and by how they were recorded.",
+        "Job Operation: the operations of a job order and how each one records its hours.",
+        "Connector Tracking: each connector from threading to welding onto the pipe.",
+        "Operator form on a tablet: order, operation and joint first, then start and stop.",
+        "A shift record with several passes, rework and scrap. Each pass keeps its history.",
+        "Finish page: hours from the records against booked hours, with the difference to explain.",
+      ],
+      kind: "Web App",
+      role: "Joined the team on a live system",
+      problem:
+        "Operators record every shift in this system, and its hours feed reports for management. The operation code was typed by hand, hours counted by quantity times cycle time had no place in the totals, and several rules lived only in people's heads.",
+      metrics: [{ value: "5", label: "modules added or rebuilt" }],
+      hardPart: {
+        title: "One new concept, felt in every menu",
+        body: "Replacing that hand-typed code with operations that follow each job order's routing document reached the operator form, the ERP export, the dashboard, the hours recap, the efficiency (OEE) report and the XL100 forms. Old records had to keep working, so before release I ran the OEE report with the old and the new code on a backup copy of the live database and compared every shift.",
+      },
+      process: [
+        {
+          phase: "Follow a job order",
+          did: "Traced a job order from its operations to the efficiency (OEE) report, to see which records feed each figure.",
+        },
+        {
+          phase: "Ask before changing",
+          did: "Several rules were not written down, so I asked operators, leadmen and production staff what each page should do.",
+        },
+        {
+          phase: "Add Job Operation",
+          did: "Operations that follow each job order's routing document, and for each one whether hours come from start and stop or from quantity times cycle time.",
+        },
+        {
+          phase: "Rework, scrap and connectors",
+          did: "A decision for each rejected joint, with output recalculated and every pass kept, and connector flows for threading and welding.",
+        },
+        {
+          phase: "Compare old and new",
+          did: "Ran the OEE report with the old and the new code on a backup copy of the live database, and released only when every shift matched.",
+        },
+      ],
+      access: "Shown with permission. Names, customers and job orders in the screens are fictional.",
+    },
+    {
+      slug: "tempus-auctions",
+      title: "Tempus Auctions",
+      summary:
+        "Online watch auctions with bidding, payment and shipping. My thesis project, designed and built alone.",
+      cover: "/projects/tempus/preview-2.3fc352dc.webp",
+      subtitle: "Thesis project for PT Tempus Collective Indonesia",
+      description:
+        "An online auction platform for Tempus Collective, built as my undergraduate thesis. It adds bidding to a shop that only sold at fixed prices.",
+      bullets: [
+        "Separate access for guests, bidders, admins and a superadmin",
+        "Bid validation and email verification",
         "Winner invoices paid through Duitku, with shipping cost quoted from RajaOngkir",
-        "Validated 17 use cases through 161 black-box test scenarios",
       ],
       tags: ["Laravel", "PHP", "MySQL", "Duitku", "RajaOngkir", "Blade", "Tailwind CSS"],
       liveUrl: "https://auctions.kakros.id/",
       repoUrl: "https://github.com/byochiram/watch-auction-system",
-      visual: "auction",
       previewUrl: "/projects/tempus/preview-1.7459e355.webp",
       screenshots: [
         "/projects/tempus/preview-1.7459e355.webp",
@@ -125,76 +350,75 @@ export const portfolio = {
         "/projects/tempus/preview-9.f8f893b8.webp",
       ],
       kind: "Web App",
-      badge: "Live Project",
       problem:
-        "Tempus sold collectible watches at a fixed price on WooCommerce. But a collectible's value moves with rarity, condition and demand, so a price set by one side often misses what the market would actually pay. Part of the selling also happened over Instagram DMs, outside the system entirely.",
+        "Tempus sold collectible watches at fixed prices on WooCommerce, and some sales went through Instagram DMs outside the system. Fixed prices do not suit collectibles, whose value depends on rarity, condition and demand.",
       solution:
-        "A web auction platform that lets the market set the price, covering the full path from scheduling a lot to bidding, winner payment and shipping.",
-      role: "Solo — full-stack, from requirements to testing",
+        "An auction platform where buyers set the price through bidding. It covers the full flow: scheduling a lot, bidding, winner payment and shipping.",
+      role: "Solo project: requirements, design, development and testing",
       method: "ICONIX Process",
       hardPart: {
-        title: "Keeping the closing minutes honest",
+        title: "Auction closing and payment rules",
         body:
-          "Two rules do the work. Anti-sniping extends the closing time when a bid lands in the final moments, so a last-second bid cannot steal a lot before anyone can respond. And an unpaid win is never handed to the runner-up — the lot is rescheduled instead. That removes the incentive to win a lot cheaply and simply walk away. Payment runs on a 24-hour invoice; miss it and bidding is suspended for a week while the account still works.",
+          "Two rules protect the auction. If a bid arrives in the final minutes, the closing time is extended so other bidders can respond. If the winner does not pay the invoice within 24 hours, the lot is rescheduled instead of going to the runner-up, and the winner cannot bid for one week.",
       },
       access:
-        "Live demo — payments run on the Duitku sandbox, so nothing charges real money.",
+        "Live demo. Payments use the Duitku sandbox, so no real money is charged.",
       metrics: [
         { value: "17", label: "use cases" },
-        { value: "161", label: "test scenarios" },
-        { value: "4", label: "user roles" },
-        { value: "100%", label: "tests passed" },
+        { value: "161", label: "black-box tests, all passed" },
       ],
       process: [
         {
-          phase: "Requirement Gathering",
+          phase: "Requirements gathering",
           did: "Walked the live WooCommerce store and the Instagram channel to see how selling actually worked, then interviewed the owner to confirm the flow and pin down the auction rules.",
           artifact: "AS-IS and TO-BE activity diagrams",
         },
         {
-          phase: "Requirement Analysis",
+          phase: "Requirements analysis",
           did: "Turned the interview into functional requirements, then modelled the domain and mapped 17 use cases across guest, bidder, admin and superadmin.",
           artifact: "Domain model, use case diagram",
         },
         {
-          phase: "Preliminary Design",
-          did: "Traced every use case through both its success path and its failure paths, which is where the payment-timeout and suspension rules got settled.",
+          phase: "Preliminary design",
+          did: "Traced each use case through its success and failure paths. The payment timeout and suspension rules were defined at this stage.",
           artifact: "Robustness diagrams",
         },
         {
-          phase: "Detailed Design",
+          phase: "Detailed design",
           did: "Specified object interactions and the database structure, and drew the screens before writing them.",
           artifact: "Sequence diagram, class diagram, 25 GUI storyboards",
         },
         {
           phase: "Implementation",
           did: "Built it in Laravel with Blade: catalog and lot detail, email-verified registration, bidding with anti-sniping, payment through a gateway, and shipping cost from a courier API.",
-          artifact: "Working system",
         },
         {
           phase: "Testing",
-          did: "Ran 161 black-box scenarios over all 17 use cases before handover; every scenario returned the expected result.",
+          did: "Ran 161 black-box test scenarios across all 17 use cases. All returned the expected result.",
           artifact: "Black-box test report",
         },
       ],
       diagram: "tempus",
     },
     {
+      slug: "mall-tenant",
       title: "Mall Tenant Management",
-      subtitle: "Tenancy, leasing and billing system",
-      description:
+      summary:
+        "Units, leases, invoices and payments for a shopping mall, with seven user roles.",
+      cover: "/projects/mall/preview-4.339c3d6a.webp",
+            description:
         "A management system for the tenant side of a shopping mall: units and floors, lease contracts and renewals, invoicing, payments with uploaded proof, and automated reminders.",
       bullets: [
         "Tenant directory with contacts, documents, notes and unit assignments",
         "Floor plan with per-unit area, rate per m², and occupancy status",
         "Lease contracts with renewal and termination, service charge and revenue share",
         "Invoicing with bulk generation, payment verification, and an aging report",
-        "Seven roles with their own permissions, plus a self-service tenant portal",
+        "Each staff role sees only its own work, and tenants have their own portal",
+        "Every payment linked to its invoice and proof, and every change written to an activity log",
       ],
       tags: ["React", "Express", "PostgreSQL", "Prisma", "JWT", "Nginx"],
       liveUrl: "https://mall.kakros.id/",
       repoUrl: "https://github.com/byochiram/mall-tenant-app",
-      visual: "auction",
       previewUrl: "/projects/mall/preview-1.83d54668.webp",
       screenshots: [
         "/projects/mall/preview-1.83d54668.webp",
@@ -210,67 +434,63 @@ export const portfolio = {
         "/projects/mall/preview-11.af8a9a84.webp",
       ],
       kind: "Web App",
-      badge: "Live Project",
       problem:
-        "A mall's tenancy usually lives in spreadsheets and chat threads. Lease renewals get noticed late, invoices go out by hand, and proof of payment arrives as a photo in a conversation with nothing tying it back to the invoice it settles.",
+        "Mall tenancy is often managed in spreadsheets and chat. Lease renewals are noticed late, invoices are prepared by hand, and payment proof arrives as photos that are not linked to any invoice.",
       solution:
-        "One system for the whole tenancy lifecycle — from assigning a unit and signing a lease, through invoicing and payment, to the reminders that keep it moving.",
-      role: "Solo — full-stack, React front end and Express API",
+        "One system where every unit, lease, invoice and payment is linked, with reminders sent on time:",
+      role: "Solo project: React front end and Express API",
       hardPart: {
-        title: "Making money movement traceable",
+        title: "Payment proof that disappeared",
         body:
-          "Billing is where a system like this earns trust, so nothing is a loose number. An invoice carries its own line items, a payment points at the invoice it settles and carries the uploaded proof file, and every change lands in an activity log. Reminders run as a scheduled job rather than something a person has to remember, and sent mail is recorded in an email log so a missing notice can actually be traced.",
+          "The first version ran on free tiers (Vercel, Render and Neon). The API server slept when idle, and every redeploy wiped the uploaded payment proof, so an invoice could lose the evidence that it was paid. I moved everything to one VPS with persistent storage, where uploads stay and there is no cold start.",
       },
-      metrics: [
-        { value: "17", label: "data models" },
-        { value: "11", label: "API modules" },
-        { value: "7", label: "roles" },
-        { value: "6", label: "test suites" },
-      ],
+      metrics: [{ value: "7", label: "roles, checked on every endpoint" }],
       process: [
         {
           phase: "Data modelling",
-          did: "Modelled the tenancy domain before writing endpoints — floors and units, tenants and their contacts, leases and renewals, invoices and line items, payments, notifications and logs.",
+          did: "Modelled the tenancy data before writing endpoints: floors and units, tenants and contacts, leases and renewals, invoices and line items, payments, notifications and logs.",
           artifact: "Prisma schema, 17 models",
         },
         {
           phase: "API design",
-          did: "Split the server into modules per concern instead of one route file: auth, tenant, unit, contract, billing, payment, notification, dashboard, upload, activity log and a tenant portal.",
+          did: "Split the server into modules by area instead of one route file: auth, tenant, unit, contract, billing, payment, notification, dashboard, upload, activity log and tenant portal.",
           artifact: "11 Express modules",
         },
         {
           phase: "Implementation",
-          did: "Built JWT auth with hashed passwords and seven roles guarded per endpoint — leasing staff cannot touch finance, and a tenant only ever sees their own unit. Added schema validation on every request, upload for payment proof, and a nightly job for reminder emails.",
+          did: "Built JWT authentication with hashed passwords and seven roles checked on every endpoint. Leasing staff cannot access finance, and tenants only see their own unit. Added request validation, payment proof upload and a nightly job for reminder emails.",
           artifact: "React client, Express API, role guards",
         },
         {
           phase: "Testing",
-          did: "Wrote integration tests for the parts where mistakes cost money — auth, billing, contracts, tenants, units and notifications.",
+          did: "Wrote integration tests for auth, billing, contracts, tenants, units and notifications.",
           artifact: "Jest test suites",
         },
         {
           phase: "Deployment",
-          did: "First planned a split free-tier stack — Vercel, Render and Neon — but the free API tier slept when idle and wiped uploaded payment proof on every redeploy, which a billing system cannot live with. Moved the whole stack onto a single Tencent Cloud VPS instead, where the files persist and there is no cold start.",
+          did: "Moved from free tiers to one Tencent Cloud VPS, so uploads persist and the API never sleeps.",
           artifact: "Tencent Cloud VPS, mall.kakros.id",
         },
       ],
     },
     {
+      slug: "kasirapp",
       title: "KasirApp",
-      subtitle: "Point of sale with audited stock and live payments",
-      description:
-        "A point of sale system for a shop: transactions and printed receipts, stock with a full audit trail, customers with points, purchase orders to suppliers, expenses, and profit reports. QRIS and virtual account payments run through a real gateway rather than being recorded by hand.",
+      summary:
+        "Point of sale with a full stock history and payments confirmed by the gateway.",
+      cover: "/projects/kasir/preview-3.b3eb7c71.webp",
+            description:
+        "A point of sale system for a shop: transactions and printed receipts, stock with a full history, customers with points, purchase orders, expenses and profit reports. QRIS and virtual account payments are confirmed through a payment gateway.",
       bullets: [
         "Cashier screen with barcode scan, keyboard shortcuts, and an 80mm printable receipt",
         "Every stock movement recorded with before and after values and who made it",
         "Purchase orders from draft to received, updating stock and cost price on arrival",
-        "QRIS and virtual account paid through Midtrans, confirmed by signed webhook",
-        "Two roles enforced on every API route, not just hidden in the sidebar",
+        "QRIS and virtual account payments through Midtrans",
+        "Two roles, checked on every API route",
       ],
       tags: ["Next.js", "TypeScript", "SQLite", "Tailwind CSS", "Midtrans", "Docker"],
       liveUrl: "https://kasir.kakros.id/",
       repoUrl: "https://github.com/byochiram/kasir-pos",
-      visual: "auction",
       previewUrl: "/projects/kasir/preview-1.72be57eb.webp",
       screenshots: [
         "/projects/kasir/preview-1.72be57eb.webp",
@@ -284,35 +504,36 @@ export const portfolio = {
         "/projects/kasir/preview-9.908fc143.webp",
       ],
       kind: "Web App",
-      badge: "Live Project",
       problem:
-        "A shop that records sales by hand cannot answer the questions that matter at closing time: which stock actually moved, whether the cash drawer matches what was sold, and whether the day made a profit once cost price is taken into account. Non-cash payments make it worse, because money can be marked as received without any trace that it ever arrived.",
+        "A shop that records sales by hand cannot easily check which stock moved, whether the cash matches sales, or whether the day was profitable after cost price. Non-cash payments can also be marked as paid with no proof that the money arrived.",
       solution:
-        "A point of sale where the server is the only source of truth for money and stock. Every transaction, stock movement and payment leaves a record that can be traced back, and the two payment methods that can be confirmed automatically are confirmed by the gateway rather than by the cashier.",
-      role: "Solo — full-stack, from database to receipt printing",
+        "A point of sale where the server, not the browser, decides every amount and every stock change:",
+      role: "Solo project: from database to receipt printing",
       hardPart: {
-        title: "Making sure the money on screen actually arrived",
+        title: "Confirming payments",
         body:
-          "Two rules carry most of the weight. Money is never trusted from the client: the browser sends the raw discount and its type, never a computed amount, and the tax rate is always read from store settings rather than the request. And every non-cash method that is recorded by hand requires a proof number, enforced on the server, so an approval number from the card terminal or a transfer reference can be matched against the bank statement at the end of the day. QRIS and virtual account go further and are confirmed by Midtrans through a webhook verified with an SHA-512 signature, with a notification whose amount differs from the bill rejected outright. The cashier screen still polls the gateway every three seconds as a backup, because a webhook can arrive late or never; both paths are idempotent, so a redelivered notification cannot award customer points twice.",
+          "The browser never sends a calculated amount: the server works out every total from the raw discount and the store's tax setting. QRIS and virtual account payments count as paid only when Midtrans confirms them through a signed webhook, and the cashier screen also checks in case the webhook is late. Both paths first check whether the payment is already recorded, so points are never added twice.",
       },
       access:
-        "Live demo with seeded accounts — the credentials are in the repository README, and payments run on the Midtrans sandbox so nothing charges real money.",
+        "Live demo with sample accounts (credentials are in the repository README). Payments use the Midtrans sandbox, so no real money is charged.",
     },
     {
+      slug: "sigma",
       title: "SiGMA",
-      subtitle: "Academic Capstone — 1st Place Winner",
+      summary:
+        "Study plan approval for academic advisors. First place in the course capstone.",
+      cover: "/projects/sigma/preview-5.04033e55.webp",
+      subtitle: "Capstone for the Software Project course",
       description:
-        "An academic capstone project simulating a university semester study plan registration system, focused on academic advisor approval workflows.",
+        "A semester study plan (IRS) system for a university, built as a team capstone. I built the academic advisor side: approving study plans and handling revision and cancellation requests.",
       bullets: [
-        "Built the Academic Advisor module for reviewing student study plan submissions",
-        "Delivered 4 core workflows: IRS approval, revision permission, cancellation permission, and student recap",
-        "Implemented filtering, status tracking, bulk approval, validation rules, and PDF printing",
-        "Won 1st place in the Software Project course Capstone competition",
+        "Academic advisor module for reviewing student study plans",
+        "Approving study plans, allowing revisions and cancellations, and a recap per student",
+        "Filters, status tracking, validation rules and PDF printing of each student's history",
       ],
       tags: ["Laravel", "PHP", "MySQL", "Blade", "Tailwind CSS", "Bootstrap"],
       liveUrl: "https://sigma.kakros.id/",
       repoUrl: "https://github.com/byochiram/SigmaPPL",
-      visual: "academic",
       previewUrl: "/projects/sigma/preview-1.ab48cb1e.webp",
       screenshots: [
         "/projects/sigma/preview-1.ab48cb1e.webp",
@@ -331,68 +552,66 @@ export const portfolio = {
         "/projects/sigma/preview-14.4a9eaa03.webp",
       ],
       kind: "Web App",
-      badge: "1st Place",
       problem:
-        "Every active semester, UNDIP students file an IRS study plan under academic rules and hard deadlines — two weeks to revise, four to cancel. Their academic advisor has to approve each one, grant permission for revisions and cancellations, know who has not filed yet, and produce IRS history per advisee. Tracking that by hand across a full cohort is slow and easy to lose.",
+        "Each semester, UNDIP students submit an IRS (study plan) within fixed deadlines: two weeks for revisions and four for cancellations. Academic advisors must approve each plan, grant revision and cancellation requests, track who has not submitted, and keep IRS history per student. Doing this by hand for a whole cohort is slow.",
       solution:
-        "A web system for the whole IRS cycle. I owned the academic advisor side of it.",
+        "A web system for the full study plan cycle, shared by students and advisors. My part, the advisor side:",
       role:
-        "Team capstone — I built the Academic Advisor module (SRS-IRS-005 to 008)",
+        "Team project: I built the academic advisor module",
       method: "ICONIX Process",
       hardPart: {
-        title: "Approval that scales past one student at a time",
+        title: "Approving a whole cohort",
         body:
-          "An advisor carries a whole cohort, so approving submissions one by one does not hold up. The module leans on filtering and clear status states, with bulk approval for the routine cases so attention goes to the exceptions. It also had to answer the question advisors ask most — who has not filed yet — and print approved IRS history to PDF per advisee.",
+          "Advisors handle many students, so approving plans one by one is slow. Routine cases can be approved in bulk, and the recap shows which students have not submitted yet.",
       },
       metrics: [
-        { value: "4", label: "advisor workflows" },
-        { value: "1st", label: "place, capstone" },
-        { value: "PDF", label: "history export" },
+        { value: "1st", label: "place among the capstone teams" },
       ],
       process: [
         {
-          phase: "Requirement Gathering",
-          did: "Team mapped the existing IRS rules — filing windows, revision and cancellation periods — into a written spec.",
+          phase: "Requirements gathering",
+          did: "The team wrote the existing IRS rules (submission windows, revision and cancellation periods) into a specification.",
           artifact: "Business process, SRS",
         },
         {
-          phase: "Requirement Analysis",
+          phase: "Requirements analysis",
           did: "Split the system between student and advisor actors; my four requirements covered approval, permissions, recap and advisee history.",
           artifact: "Use case diagram, domain model",
         },
         {
-          phase: "Preliminary Design",
+          phase: "Preliminary design",
           did: "Worked each advisor use case through its success and failure paths before building.",
           artifact: "Robustness diagrams",
         },
         {
-          phase: "Detailed Design",
+          phase: "Detailed design",
           did: "Specified the interactions and screens for the advisor module.",
           artifact: "Sequence diagram, class diagram, storyboards",
         },
         {
           phase: "Implementation",
           did: "Built the advisor module in Laravel: approval queue with filters and bulk actions, revision and cancellation permissions, cohort recap, and PDF export.",
-          artifact: "Advisor module",
         },
       ],
       diagram: "sigma",
     },
     {
+      slug: "sipp",
       title: "SIPP",
-      subtitle: "BPSDMD Jawa Tengah — Internship Project",
+      summary:
+        "Training registration for civil servants at BPSDMD Central Java. Internal system.",
+      cover: "/projects/sipp/preview-2.66cfd044.webp",
+      subtitle: "For BPSDMD Central Java, the provincial civil service training agency",
       description:
-        "An internal admin-side training registration system for Civil Servants (ASN) across Central Java, developed during internship at BPSDMD Jawa Tengah.",
+        "An internal system that BPSDMD staff use to register civil servants across Central Java for training, check their identity and issue certificates.",
       bullets: [
-        "Rebuilt a legacy native PHP workflow into a structured admin-side system",
-        "Delivered 28 use cases across training management, participant validation, certificates, and dashboard analytics",
-        "Integrated MANTRA API to automate ASN identity validation",
-        "Executed 144 black-box test scenarios before handover",
+        "Training schedules and participant lists for the admin team",
+        "Certificates generated from the participant data",
+        "Dashboard and user management",
       ],
       tags: ["Laravel", "PHP", "MySQL", "Blade", "Bootstrap"],
       liveUrl: "#",
       repoUrl: "#",
-      visual: "training",
       previewUrl: "/projects/sipp/preview-1.f2031cd7.webp",
       screenshots: [
         "/projects/sipp/preview-1.f2031cd7.webp",
@@ -401,37 +620,34 @@ export const portfolio = {
         "/projects/sipp/preview-4.9bc45ed3.webp",
       ],
       kind: "Web App",
-      badge: "Internship",
       problem:
-        "BPSDMD Central Java runs training for civil servants across the province, but registration sat on a legacy native-PHP workflow. Participant identity was typed in by hand, which is slow at provincial scale and lets typos through into records that later become certificates.",
+        "BPSDMD Central Java runs training for civil servants across the province, but registration ran on an old plain-PHP system. Participant data was typed by hand, which was slow and caused errors that carried over into certificates.",
       solution:
-        "A rebuilt admin-side registration system on Laravel covering training management, participant validation, certificates and dashboard analytics.",
-      role: "Intern developer — admin side of the system",
+        "A new admin system in Laravel for training management, participant checks, certificates and a dashboard.",
+      role: "Developer, admin side of the system",
       hardPart: {
-        title: "Letting the source of truth do the typing",
+        title: "Identity checks through the MANTRA API",
         body:
-          "Instead of trusting hand-typed civil-servant data, the system calls the government MANTRA API to validate identity at entry, so records start correct rather than being corrected later. Certificate generation is guarded too — the system compares the training date against today before it will issue anything, which stops certificates being produced for training that has not happened yet.",
+          "Instead of relying on typed data, the system validates each civil servant's identity through the government MANTRA API at registration. Certificates can only be generated after the training date has passed.",
       },
       metrics: [
         { value: "28", label: "use cases" },
-        { value: "144", label: "test scenarios" },
-        { value: "3", label: "core tables" },
+        { value: "144", label: "black-box tests before handover" },
       ],
       process: [
         {
-          phase: "Requirement Gathering",
-          did: "Studied the legacy native-PHP workflow already in use and confirmed what the training administrators actually needed it to do.",
+          phase: "Requirements gathering",
+          did: "Studied the old PHP system already in use and confirmed with the training administrators what they needed it to do.",
           artifact: "Requirement list",
         },
         {
           phase: "Design",
-          did: "Restructured the flow into 28 use cases and designed three core tables to replace the ad-hoc legacy structure.",
+          did: "Restructured the flow into 28 use cases and designed a simpler database to replace the old structure.",
           artifact: "Use cases, database design",
         },
         {
           phase: "Implementation",
           did: "Built the admin system in Laravel: training management, participant validation through the MANTRA API, certificate generation, dashboard analytics and user management.",
-          artifact: "Working system",
         },
         {
           phase: "Testing",
@@ -441,52 +657,45 @@ export const portfolio = {
       ],
       diagram: "sipp",
       access:
-        "Internal government system — it runs inside BPSDMD Central Java and is not publicly accessible, so the screenshots are the only view of it.",
+        "Internal government system, not open to the public. The screenshots are the only view.",
     },
     {
+      slug: "todo-app",
       title: "Todo App",
-      subtitle: "Offline-first task app — installable PWA",
-      description:
+      summary:
+        "A task list that works offline and installs like an app.",
+            description:
         "A task app with priorities, categories, deadlines, drag-and-drop ordering, search and undo. It runs entirely on the device, works offline, and installs like a native app.",
       bullets: [
         "Priorities, categories, and deadlines down to the time of day",
         "Drag and drop to reorder, with undo after a delete",
         "Search, filter by state or category, and export to JSON",
-        "Works offline and installs as a PWA on phone or desktop",
       ],
       tags: ["React", "Vite", "PWA", "JavaScript"],
       liveUrl: "https://todo-app-bmg.pages.dev/",
       repoUrl: "https://github.com/byochiram/todo-app",
-      visual: "academic",
       previewUrl: "/projects/todo/preview-1.7647dccf.webp",
       screenshots: ["/projects/todo/preview-1.7647dccf.webp"],
       kind: "Web App",
-      badge: "Live App",
       problem:
-        "Task apps tend to sit at one of two extremes: too bare to be useful, or an account-and-sync product for what is really a personal list. I wanted the useful features without handing my list to a server.",
+        "Most task apps are either too basic or require an account and cloud sync. I wanted useful features while keeping the data on the device.",
       solution:
         "A task app that keeps everything on the device, still works with no connection, and installs to the home screen.",
-      role: "Solo — front end, no backend by design",
+      role: "Solo project: front end only",
       hardPart: {
-        title: "Reordering and undo, written by hand",
+        title: "Drag and drop and undo without libraries",
         body:
-          "Drag-and-drop and undo are the two features people reach for a library to get. I wrote them as custom hooks instead — one holding the drag state and drop position, one keeping the last deleted item long enough to restore it. Doing it by hand meant understanding the pointer events and state transitions rather than configuring someone else's abstraction, and it kept the dependency list to React and the router.",
+          "I wrote drag and drop and undo as custom hooks instead of using libraries: one tracks the drag state and drop position, the other keeps the last deleted item so it can be restored. The only dependencies are React and the router.",
       },
-      metrics: [
-        { value: "8", label: "components" },
-        { value: "3", label: "custom hooks" },
-        { value: "5", label: "categories" },
-        { value: "PWA", label: "works offline" },
-      ],
       process: [
         {
           phase: "Scope",
-          did: "Decided up front that the list stays on the device — that removed accounts, a server and a database from the problem, and made offline the default rather than a feature.",
+          did: "Keeping the data on the device (localStorage) removed the need for accounts, a server and a database, and made offline use the default.",
           artifact: "localStorage as the store",
         },
         {
           phase: "Structure",
-          did: "Split state into custom hooks — todos, drag and drop, undo — so the page components stay about layout and the logic stays testable on its own.",
+          did: "Split state into custom hooks (todos, drag and drop, undo) so the page components only handle layout.",
           artifact: "useTodos, useDragDrop, useUndo",
         },
         {
@@ -502,12 +711,14 @@ export const portfolio = {
       ],
     },
     {
+      slug: "ring-runner",
       title: "Pesawat Ring Runner",
-      subtitle: "C++/OpenGL coursework, rebuilt as a 3D web game",
-      description:
+      summary:
+        "Fly a plane through gates above a 3D city. First made in C++ and OpenGL for a graphics course, then rebuilt for the browser.",
+            description:
         "A flight game over a procedural city: steer a plane through every gate, each one scoring a point and speeding the game up. Originally a C++/OpenGL model for a computer graphics course, rebuilt in Three.js so it runs from a link.",
       bullets: [
-        "Fly through gates — each one scores and makes the next one faster",
+        "Fly through gates. Each gate scores a point and speeds up the game",
         "Target gate glows cyan, turns green the moment you are lined up",
         "Keyboard, mouse drag and touch, with scroll or pinch to zoom",
         "Three.js bundled locally, so the whole game runs offline",
@@ -515,137 +726,124 @@ export const portfolio = {
       tags: ["Three.js", "WebGL", "JavaScript", "C++"],
       liveUrl: "/games/ring-runner/index.html",
       repoUrl: "https://github.com/byochiram/pesawat-ring-runner",
-      visual: "game",
       previewUrl: "/projects/ring-runner/preview-1.a0e9af57.webp",
       screenshots: ["/projects/ring-runner/preview-1.a0e9af57.webp"],
       gameUrl: "/games/ring-runner/index.html",
-      gameIcon: "/games/ring-runner/icon-192.png",
       kind: "Game",
-      badge: "3D · Three.js",
       problem:
-        "The computer graphics coursework produced a plane and a city in C++ with OpenGL — which means the only way to see it is to compile it on Windows with the right toolchain. Nobody reviewing a portfolio is going to do that.",
+        "The original coursework was a C++ and OpenGL program that has to be compiled on Windows to run, so it could not be shown easily.",
       solution:
-        "Rebuild the same scene in Three.js as an actual game, so it opens from a link on any device instead of needing a build.",
-      role: "University coursework — Computer Graphics",
+        "Rebuilt the scene in Three.js as a game that runs in any browser.",
+      role: "Coursework, Computer Graphics",
       hardPart: {
-        title: "A city made of thousands of buildings, at 60fps",
+        title: "Keeping the city at 60 fps",
         body:
-          "Drawing every building as its own mesh means thousands of draw calls a frame, and the frame rate falls apart — especially on a phone. The buildings are merged into combined geometry instead, so the whole skyline costs a handful of draw calls rather than thousands. The other half of the work was feel: the plane moves on velocity with easing rather than snapping to input, the camera trails behind it, and the target gate turns from cyan to green the instant your line is correct, so you know you will make it before you get there.",
+          "Drawing each building as its own mesh caused thousands of draw calls per frame and low frame rates on phones. Merging the buildings into combined geometry reduced this to a few draw calls. The plane moves with eased velocity, the camera follows behind it, and the target gate turns green when the plane is lined up.",
       },
-      metrics: [
-        { value: "3D", label: "WebGL scene" },
-        { value: "0", label: "network calls" },
-        { value: "3", label: "input methods" },
-      ],
       process: [
         {
           phase: "Original build",
           did: "Modelled the plane and the city in C++ with OpenGL and GLUT for the computer graphics course, working directly with vertices, transforms and the fixed-function pipeline.",
-          artifact: "C++/OpenGL scene",
         },
         {
           phase: "Port",
-          did: "Rebuilt the same scene in Three.js — the point was not to translate the code line by line, but to get the same result in a runtime anyone can open.",
-          artifact: "Three.js scene",
+          did: "Rebuilt the same scene in Three.js so it runs in a browser.",
         },
         {
           phase: "Make it a game",
-          did: "Added the loop that turns a scene into a game: gates to fly through, a score that speeds things up, a fail state, and a best score kept between runs.",
-          artifact: "Game loop, scoring",
+          did: "Added gates to fly through, a score that increases the speed, a fail state, and a best score kept between runs.",
         },
         {
           phase: "Performance",
-          did: "Merged the building geometry so the city renders in a few draw calls instead of thousands, which is what keeps it smooth on a phone.",
-          artifact: "Merged geometry",
+          did: "Merged the building geometry so the city renders in a few draw calls instead of thousands, which keeps it smooth on phones.",
         },
         {
           phase: "Ship",
           did: "Bundled Three.js locally and added a service worker so the game needs no network at all once loaded.",
-          artifact: "Self-contained build",
         },
       ],
     },
     {
+      slug: "number-games",
       title: "Number Games",
-      subtitle: "Nine Number-Based Mini Games — Progressive Web App",
-      description:
-        "A collection of nine responsive number games covering arithmetic speed, patterns, matching, logic, guessing, Sudoku, and memory.",
+      summary:
+        "Nine small games about numbers, logic and memory.",
+            description:
+        "Nine small number games in one app: quick arithmetic, patterns, matching, logic, guessing, Sudoku and memory.",
       bullets: [
-        "Built nine independent game modules inside one lightweight browser application",
-        "Added touch, keyboard, sound, timer cleanup, and reusable game lifecycle controls",
-        "Implemented offline support and subfolder-safe caching with a scoped service worker",
-        "Optimized audio so large assets load only when a game needs them",
+        "Nine games that share one start, pause and end flow, so a new game only adds its own rules",
+        "Touch and keyboard controls, sound, and timers that stop when you leave a game",
+        "Works offline after the first visit and can be installed as an app",
+        "Sound files load only when a game needs them, so the first visit stays light",
       ],
       tags: ["JavaScript", "PWA", "Service Worker", "HTML", "CSS"],
       liveUrl: "/games/number-games/index.html",
       repoUrl: "https://github.com/byochiram/number-games",
-      visual: "game",
       previewUrl: "/projects/number-games/preview-1.e83bcb33.webp",
       screenshots: ["/projects/number-games/preview-1.e83bcb33.webp"],
       gameUrl: "/games/number-games/index.html",
-      gameIcon: "/games/number-games/icon-192.png",
       kind: "Game",
-      badge: "9 Mini Games",
+      role: "Personal project",
     },
     {
+      slug: "guess-country",
       title: "Guess Country",
-      subtitle: "Geography Guessing Game — Progressive Web App",
-      description:
-        "A clue-based country guessing game with progressively revealed hints from geography, culture, history, food, and landmarks.",
+      summary:
+        "Guess the country from clues revealed one at a time.",
+            description:
+        "Guess the country from clues that appear one at a time: geography, culture, history, food and landmarks.",
       bullets: [
-        "Accepts localized and international aliases such as Brasil and Brazil",
-        "Uses a shuffled country deck with attempts, score, streak, and best-score tracking",
-        "Renders clues safely and efficiently without external APIs or dependencies",
-        "Works offline and can be installed independently as a PWA",
+        "Accepts local and English names, such as Brasil and Brazil",
+        "A shuffled deck of countries, with attempts, score, streak and best score",
+        "All clues are stored in the game, so it needs no outside service",
+        "Works offline and can be installed as an app",
       ],
       tags: ["JavaScript", "PWA", "Game Logic", "Web Audio"],
       liveUrl: "/games/guess-country/index.html",
       repoUrl: "https://github.com/byochiram/guess-country",
-      visual: "game",
       previewUrl: "/projects/guess-country/preview-1.7764d401.webp",
       screenshots: ["/projects/guess-country/preview-1.7764d401.webp"],
       gameUrl: "/games/guess-country/index.html",
-      gameIcon: "/games/guess-country/icon-192.png",
       kind: "Game",
-      badge: "Geography Game",
+      role: "Personal project",
     },
     {
+      slug: "flappy-bird",
       title: "Flappy Bird",
-      subtitle: "Canvas Arcade Game — Progressive Web App",
-      description:
-        "A lightweight Flappy Bird-style arcade game with responsive canvas controls, procedural audio, particles, scoring, and increasing speed.",
+      summary:
+        "Canvas arcade game with touch and keyboard controls.",
+            description:
+        "A Flappy Bird-style arcade game drawn on a canvas, with sound effects made in code, a score, and a speed that rises as you play.",
       bullets: [
-        "Supports pointer, touch, and keyboard controls across desktop and mobile",
-        "Uses a fixed timestep for consistent gameplay on 60–144 Hz displays",
-        "Stops rendering when the page is hidden to reduce CPU and battery usage",
-        "Works offline and can be installed independently as a PWA",
+        "Mouse, touch and keyboard controls, on computers and phones",
+        "Runs at the same speed on 60 Hz and 144 Hz screens",
+        "Pauses drawing when the tab is hidden, to save battery",
+        "Works offline and can be installed as an app",
       ],
       tags: ["Canvas", "JavaScript", "PWA", "Web Audio"],
       liveUrl: "/games/flappy-bird/index.html",
       repoUrl: "https://github.com/byochiram/flappy-bird",
-      visual: "game",
       previewUrl: "/projects/flappy-bird/preview-1.a0939274.webp",
       screenshots: ["/projects/flappy-bird/preview-1.a0939274.webp"],
       gameUrl: "/games/flappy-bird/index.html",
-      gameIcon: "/games/flappy-bird/icon-192.png",
       kind: "Game",
-      badge: "Canvas Game",
+      role: "Personal project",
     },
     {
+      slug: "pcos-diagnosis",
       title: "PCOS Diagnosis",
-      subtitle: "Clinical risk prediction — model + dashboard",
-      description:
-        "A model that estimates PCOS risk from eleven clinical indicators, paired with a Power BI dashboard that shows which symptoms actually separate the two groups.",
+      summary:
+        "Estimates PCOS risk from eleven clinical indicators and shows which ones weigh most. Educational group project, not a diagnosis.",
+            description:
+        "A model that estimates PCOS risk from eleven clinical indicators, with a Power BI dashboard comparing the indicators between patients with and without PCOS.",
       bullets: [
-        "Random Forest and XGBoost compared on the same held-out test set",
-        "SMOTE applied to correct a two-to-one class imbalance",
-        "Feature importance surfaced so a prediction can be explained",
+        "Feature importance shown with each prediction, so it can be explained",
+        "A medical disclaimer on every screen: an educational tool, not a diagnosis",
         "Power BI dashboard profiling follicle count, weight gain and hair growth",
       ],
       tags: ["Python", "scikit-learn", "XGBoost", "Streamlit", "Power BI"],
       liveUrl: "https://pcos-diagnosis.streamlit.app/",
       repoUrl: "https://github.com/byochiram/pcos-diagnosis",
-      visual: "data",
       previewUrl: "/projects/pcos/preview-1.84315ed1.webp",
       screenshots: [
         "/projects/pcos/preview-1.84315ed1.webp",
@@ -654,32 +852,30 @@ export const portfolio = {
         "/projects/pcos/preview-4.f22ae742.webp",
       ],
       kind: "Data",
-      badge: "ML App",
       problem:
-        "PCOS is diagnosed from a scatter of clinical indicators, and the dataset reflects how uneven that is — of 541 patients, only about a third actually have it. Train a model on that as-is and it learns the cheapest possible trick: answer \"no\" every time and still look accurate.",
+        "Only about one third of the patients in the dataset have PCOS. A model trained on it without correction can predict \"no\" for everyone and still look accurate.",
       solution:
-        "A model that is corrected for the imbalance and can explain itself, plus a dashboard that shows which indicators do the separating.",
-      role: "University group project — coursework",
+        "A risk model judged on how well it finds actual PCOS cases, not only on overall accuracy:",
+      role: "Group project, coursework",
       hardPart: {
-        title: "An accurate model that is still useless",
+        title: "Handling class imbalance",
         body:
-          "With a 67/33 split, always guessing \"not PCOS\" scores 67% accuracy while catching zero actual cases — which is the one outcome that matters here. SMOTE rebalances the training data so the minority class carries real weight, and Random Forest and XGBoost are then compared on the same untouched test set. XGBoost won on F1 (0.882 against 0.865) and took the higher precision, 0.938 to 0.842; Random Forest actually caught more true cases, 0.889 recall to 0.833. That trade-off is the whole decision, and it is worth naming rather than reporting one accuracy figure. The app shows feature importance too, because a risk score nobody can interrogate should not be handed to anyone — and it is labelled an educational tool on every screen, not a diagnosis.",
+          "With a 67/33 split, always predicting \"not PCOS\" gives 67% accuracy but finds no actual cases. Balancing the training data with SMOTE fixed this. On the same test set, XGBoost had the better F1 score (0.882 vs 0.865) and precision (0.938 vs 0.842), while Random Forest had higher recall (0.889 vs 0.833).",
       },
       metrics: [
         { value: "541", label: "patients" },
         { value: "11", label: "clinical features" },
-        { value: "93%", label: "accuracy" },
-        { value: "0.88", label: "F1 score" },
+        { value: "0.88", label: "F1 score (XGBoost)" },
       ],
       process: [
         {
           phase: "Data understanding",
-          did: "Profiled the Kaggle PCOS dataset and found the class imbalance early — roughly two negatives for every positive — which shaped every decision after it.",
+          did: "Profiled the Kaggle PCOS dataset and found the class imbalance early (about two negatives for each positive).",
           artifact: "Exploratory analysis",
         },
         {
           phase: "Feature selection",
-          did: "Narrowed 40+ recorded columns down to the 11 clinical indicators that actually carried signal, rather than feeding the model everything and hoping.",
+          did: "Reduced 40+ columns to the 11 clinical indicators with the most signal.",
           artifact: "11 selected features",
         },
         {
@@ -694,26 +890,26 @@ export const portfolio = {
         },
         {
           phase: "Dashboard",
-          did: "Built a Power BI view of the same data — diagnosis composition, follicle count, weight gain and hair growth per group — to show the patterns without running the model.",
+          did: "Built a Power BI dashboard of the same data (diagnosis split, follicle count, weight gain and hair growth per group) to show the patterns without running the model.",
           artifact: "Power BI dashboard",
         },
       ],
     },
     {
+      slug: "student-lifestyle",
       title: "Student Lifestyle Clustering",
-      subtitle: "Finding student types with K-Means",
-      description:
-        "K-Means over the daily habits of 2,000 students — study, sleep, social and physical hours against GPA and stress. It settles on two types: the academic focuser and the balanced all-rounder.",
+      summary:
+        "Two lifestyle types found among 2,000 students. Group project.",
+            description:
+        "K-Means clustering of the daily habits of 2,000 students (study, sleep, social and physical hours) with GPA and stress. It finds two types: academically focused and balanced.",
       bullets: [
-        "Two clusters found: \"Si Fokus Akademik\" and \"Si Aktif & Seimbang\"",
-        "K-Means over seven lifestyle features, mapped to 2D with PCA",
+        "K-Means over the lifestyle features, mapped to 2D with PCA",
         "Move the sliders and see which type you land in, live",
         "Batch mode: upload a CSV, cluster everyone, download the result",
       ],
       tags: ["Python", "scikit-learn", "K-Means", "Streamlit", "Power BI"],
       liveUrl: "https://student-lifestyle-clustering.streamlit.app/",
       repoUrl: "https://github.com/byochiram/student-lifestyle-clustering",
-      visual: "data",
       previewUrl: "/projects/student/preview-1.77932b1d.webp",
       screenshots: [
         "/projects/student/preview-1.77932b1d.webp",
@@ -723,27 +919,25 @@ export const portfolio = {
         "/projects/student/preview-5.be47ff6d.webp",
       ],
       kind: "Data",
-      badge: "Clustering",
       problem:
-        "Advice for students is usually one-size-fits-all, but 2,000 students do not share one lifestyle. There are no labels in this data saying which type someone is, so the groups have to be found rather than looked up.",
+        "Advice for students is often the same for everyone, but students do not share one lifestyle. The data has no labels for student types, so the groups have to be discovered.",
       solution:
-        "Cluster students by how they actually spend a day, then let anyone drop their own habits in and see which group they fall into.",
-      role: "University group project — coursework",
+        "Let the data find the groups, then describe each one in plain terms:",
+      role: "Group project, coursework",
       hardPart: {
-        title: "The result that argued with the assumption",
+        title: "Stress and GPA",
         body:
-          "The expectation going in was that stress drags grades down. The data says the opposite: average GPA climbs with stress level — 2.82 at low, 3.02 at moderate, 3.26 at high — and study hours climb with it, from 5.5 to 8.4 a day. The clusters land on the same split. \"Si Fokus Akademik\" studies 8.75 hours for a 3.34 GPA and carries the higher stress; \"Si Aktif & Seimbang\" studies 6.37, exercises nearly twice as much, and sits at 2.92 with barely any stress. So stress here tracks effort, not failure — worth stating plainly rather than dressing up as a finding about wellbeing. Over half the cohort is in the high-stress group.",
+          "We expected stress to lower grades, but the data shows the opposite: average GPA rises with stress level (2.82 low, 3.02 moderate, 3.26 high), and so do study hours (5.5 to 8.4 per day). The clusters show the same split. The academically focused group studies 8.75 hours a day with a 3.34 GPA and higher stress; the active and balanced group studies 6.37 hours, exercises almost twice as much, and has a 2.92 GPA with little stress. In this data, stress reflects effort rather than poor performance.",
       },
       metrics: [
         { value: "2,000", label: "students" },
-        { value: "2", label: "clusters found" },
         { value: "7", label: "lifestyle features" },
         { value: "51%", label: "in high stress" },
       ],
       process: [
         {
           phase: "Data understanding",
-          did: "Profiled seven daily-habit features — study, extracurricular, sleep, social and physical hours, against GPA and stress level — and checked their spread before clustering anything.",
+          did: "Profiled seven daily-habit features (study, extracurricular, sleep, social and physical hours, GPA and stress) before clustering.",
           artifact: "Exploratory analysis",
         },
         {
@@ -753,36 +947,35 @@ export const portfolio = {
         },
         {
           phase: "Clustering",
-          did: "Fitted K-Means, then reduced to two dimensions with PCA so the clusters could actually be looked at rather than only tabulated.",
+          did: "Fitted K-Means, then reduced the data to two dimensions with PCA to visualise the clusters.",
           artifact: "K-Means model, PCA map",
         },
         {
           phase: "Interpretation",
-          did: "Wrote out what each cluster means in plain terms from its averages, so the output is a description of a student rather than a number.",
+          did: "Described each cluster in plain terms based on its averages.",
           artifact: "Cluster profiles",
         },
         {
           phase: "Delivery",
-          did: "Shipped a Streamlit app with sliders for one student and CSV upload for many, plus a Power BI dashboard tying stress to GPA and study hours.",
+          did: "Built a Streamlit app with sliders for one student and CSV upload for many, plus a Power BI dashboard relating stress to GPA and study hours.",
           artifact: "Streamlit app, Power BI dashboard",
         },
       ],
     },
     {
+      slug: "customer-segment",
       title: "Predict Customer Segment",
-      subtitle: "Four-way segment classification for market entry",
-      description:
+      summary:
+        "Sorts new prospects into four customer segments. Group project.",
+            description:
         "A Random Forest that sorts customers into segments A to D from nine demographic and behavioural fields, built around an automotive company entering a new market with 2,627 unlabelled prospects.",
       bullets: [
-        "Predicts one customer with the probability of each of the four segments",
         "Bulk mode: upload a CSV of prospects and download them classified",
         "Segment profiles by age, work experience and family size",
-        "Test-set accuracy shown in the app rather than claimed in a README",
       ],
       tags: ["Python", "scikit-learn", "Random Forest", "Streamlit", "Power BI"],
       liveUrl: "https://predict-customer-segment.streamlit.app/",
       repoUrl: "https://github.com/byochiram/customer-segmentation",
-      visual: "data",
       previewUrl: "/projects/segment/preview-1.97797c39.webp",
       screenshots: [
         "/projects/segment/preview-1.97797c39.webp",
@@ -793,27 +986,25 @@ export const portfolio = {
         "/projects/segment/preview-6.dc990c9c.webp",
       ],
       kind: "Data",
-      badge: "Segmentation",
       problem:
-        "An automotive company moving into a new market already knows how to talk to its existing customers, sorted into four segments. The 2,627 people in the new market carry no segment at all — and treating them as one undifferentiated audience wastes most of the outreach.",
+        "An automotive company entering a new market already sorts its existing customers into four segments. The prospects in the new market have no segment, so marketing cannot target them.",
       solution:
-        "Learn the segment boundaries from the 8,068 customers who are already labelled, then apply them to the new market in bulk.",
-      role: "University group project — coursework",
+        "Learn the segments from existing customers and apply them to the new market:",
+      role: "Group project, coursework",
       hardPart: {
-        title: "A 54% model, and why it still ships with its numbers showing",
+        title: "Working with 54% accuracy",
         body:
-          "The Random Forest lands at 54% on the holdout set. Against a four-way guess that would score 25%, it is more than double chance — but it is nowhere near certain, and pretending otherwise would be the real mistake. That number is why the app returns the probability of every segment instead of just the winner: a prospect that comes back 45% B and 40% C is a genuinely different signal from one at 95% B, and a marketer can spend accordingly. The accuracy is printed on the screen next to the prediction rather than buried, so nobody mistakes a suggestion for a fact.",
+          "The Random Forest reaches 54% accuracy on the holdout set: about twice the 25% of a random guess, but far from certain. For that reason the app shows the probability of every segment, not just the top one. A prospect at 45% B and 40% C needs different handling from one at 95% B. The accuracy is displayed next to each prediction.",
       },
       metrics: [
         { value: "8,068", label: "labelled customers" },
         { value: "2,627", label: "new prospects" },
         { value: "4", label: "segments" },
-        { value: "54%", label: "holdout accuracy" },
       ],
       process: [
         {
           phase: "Framing",
-          did: "Took the business question as it was asked — which of four segments does an unseen prospect belong to — and treated it as multi-class classification rather than clustering, since the segments already existed.",
+          did: "Treated the question (which of four segments a new prospect belongs to) as multi-class classification, since the segments already existed.",
           artifact: "Problem definition",
         },
         {
@@ -828,21 +1019,49 @@ export const portfolio = {
         },
         {
           phase: "Delivery",
-          did: "Built both paths marketing would actually use: one prospect at a time with per-segment probabilities, and CSV in, classified CSV out for the whole new market.",
+          did: "Built two ways to use it: one prospect at a time with per-segment probabilities, or a CSV of prospects in and a classified CSV out.",
           artifact: "Streamlit app, bulk prediction",
         },
         {
           phase: "Dashboard",
-          did: "Added a Power BI view of the customer base — segment composition, age groups, profession and spending score — so the segments can be understood without touching the model.",
+          did: "Added a Power BI dashboard of the customer base (segment split, age groups, profession and spending score).",
           artifact: "Power BI dashboard",
         },
       ],
     },
   ] satisfies Project[],
+  /** The Alibaba Cloud certification was valid until Nov 2026. */
   awards: [
-    { title: "Alibaba Cloud Certified Associate", issuer: "Alibaba Cloud", year: "Valid until Nov 2026",  image: "/certificates/alibaba-aca.cad9bf0c.webp" },
-    { title: "Next Generation ECS and OSS Technologies", issuer: "Alibaba Cloud · Apsara Conference", year: "Valid until Nov 2026",  image: "/certificates/apsara-2021.24dbd04f.webp" },
-    { title: "Database Design", issuer: "Oracle Academy", year: "Course Certificate",  image: "/certificates/oracle-db-design.48ce2693.webp" },
-    { title: "Database Programming with SQL", issuer: "Oracle Academy", year: "Course Certificate",  image: "/certificates/oracle-db-sql.adae0bf4.webp" },
+    { title: "Alibaba Cloud Certified Associate", issuer: "Alibaba Cloud", image: "/certificates/alibaba-aca.cad9bf0c.webp" },
+    { title: "Next Generation ECS and OSS Technologies", issuer: "Alibaba Cloud · Apsara Conference", image: "/certificates/apsara-2021.24dbd04f.webp" },
+    { title: "Database Design", issuer: "Oracle Academy", image: "/certificates/oracle-db-design.48ce2693.webp" },
+    { title: "Database Programming with SQL", issuer: "Oracle Academy", image: "/certificates/oracle-db-sql.adae0bf4.webp" },
   ],
 };
+
+const projects: Project[] = portfolio.projects;
+
+export const findProject = (slug: string) => projects.find((project) => project.slug === slug);
+
+export const workProjects = projects.filter((project) => project.group === "nov");
+
+/** Other projects shown on the page, strongest first. The rest stay in the data
+ *  (their case links still open) and on GitHub; add a slug here to show one again. */
+const shownOther: [slug: string, context: string][] = [
+  ["tempus-auctions", "Thesis"],
+  ["sipp", "BPSDMD Central Java"],
+  ["sigma", "Capstone, 1st place"],
+  ["kasirapp", "Solo project"],
+  ["mall-tenant", "Solo project"],
+  ["ring-runner", "Coursework · Game"],
+  ["pcos-diagnosis", "Coursework · Data"],
+];
+/** `context` is the short "where it came from" in the project index. */
+export const otherProjects = shownOther.map(([slug, context]) => {
+  const project = findProject(slug);
+  if (!project) throw new Error(`Unknown project: ${slug}`);
+  return { ...project, context };
+});
+
+/** Everything on the page, in page order: "Next project" in a case follows it. */
+export const listedProjects = [...workProjects, ...otherProjects];
