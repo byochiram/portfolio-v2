@@ -1,75 +1,55 @@
-# Portfolio with Draggable Lanyard Card
+# KakRos portfolio
 
-A responsive Next.js portfolio inspired by the supplied reference videos.
+Portfolio of Rosidah Rahmati, live at https://kakros.id. Next.js; one static page.
 
-## Included features
+## The page
 
-- Multilingual greeting opening animation
-- Hero identity card that drops in after the opening
-- Draggable card with mouse and touch support
-- Spring return, momentum, rotation, and swinging lanyard
-- Keyboard support using the arrow keys
-- Sticky glass navigation
-- About, skills, experience, projects, awards, and contact sections
-- English/Indonesian content toggle
-- Responsive mobile layout
-- Reduced-motion accessibility support
-- No additional animation or physics dependency
+- Sections: introduction, Selected work (at NOV XL Systems), Other projects, Skills,
+  Background (education and certificates), Contact.
+- Each case opens in a dialog on the same page (`components/CaseProvider.tsx`), with
+  Overview, Process and Gallery tabs. The name, role, stack and tabs stay at the top of
+  the dialog while the content under them scrolls. Its address is `/#case-<slug>`, so a link to a
+  case can be shared, and the browser's Back button closes it.
+- Games have a case too, plus a Play link that opens the game in a new tab.
+- On a first visit a short greeting curtain (nine languages) plays once per browser
+  session (`components/Intro.tsx`); a direct link to a case skips it.
+- The navigation bar floats at the top and underlines the section being read; on
+  screens up to 760px wide it folds into a menu button.
+
+Colours: deep green with a lime accent, both set at the top of `app/globals.css`.
+Typeface: Libre Franklin, kept in `app/fonts/` (SIL Open Font License,
+`app/fonts/OFL.txt`).
 
 ## Run locally
 
 1. Install Node.js 20 or newer.
-2. Open this folder in VS Code.
-3. Run:
+2. Run:
 
 ```bash
 npm install
 npm run dev
 ```
 
-4. Open `http://localhost:3000`.
+3. Open `http://localhost:3000`.
 
-## Personalize the content
+Stop `npm run dev` before running `npm run build`: both write to `.next`, and a build
+under a running dev server leaves it serving a broken cache.
 
-Edit:
+## Edit the content
 
-```text
-data/portfolio.ts
-```
+All text lives in `data/portfolio.ts`. To add a project, add an entry to `projects`:
 
-Replace the name, email, location, social links, skills, experience, projects, and awards.
+- `slug` becomes the case address, `/#case-<slug>`
+- `group: "nov"` puts it under Selected work, where `feature` fills its panel
+- Other projects shows only the slugs listed in `shownOther` at the end of the file,
+  in that order, each with a short context label
+- `cover` is the image on the card and in the case; without it `previewUrl` is used
+- `process` and `screenshots` are optional; a tab appears only when there is something in it
 
-The interactive hero card is located at:
+Images go in `public/projects/<name>/`. Use fictional data in screenshots of company
+systems: this repository is public.
 
-```text
-components/DraggableLanyardCard.tsx
-```
-
-Its visual styling and mobile sizing are in:
-
-```text
-app/globals.css
-```
-
-## Show the opening again
-
-The greeting is shown once per browser tab/session. To replay it, open DevTools and run:
-
-```js
-sessionStorage.removeItem("rr-intro-seen");
-location.reload();
-```
-
-The flag is also read by a small inline script in `app/layout.tsx` before first
-paint, so a returning visitor sees the page without waiting for React to
-hydrate.
-
-## Interaction
-
-- Drag the identity card with a mouse or finger.
-- Release it to let it swing back into place.
-- Focus the card and use the arrow keys for keyboard interaction.
-- Press `Home` or `Escape` to reset its position.
+Styles are in `app/globals.css`, with the colours at the top.
 
 ## Deployment
 
