@@ -29,7 +29,7 @@ function Node({
 }) {
   return (
     <g className={`pdg__node pdg__node--${tone}`}>
-      <rect x={x} y={y} width={w} height={h} rx={9} />
+      <rect x={x} y={y} width={w} height={h} rx={4} />
       <text x={x + w / 2} y={sub ? y + h / 2 - 3 : y + h / 2 + 4} className="pdg__label">
         {label}
       </text>
@@ -71,7 +71,7 @@ function TempusDiagram() {
       <svg viewBox="0 0 700 250" className="pdg__svg" role="img" aria-label="Fixed price flow compared with the auction flow">
         <Defs />
 
-        <LaneLabel x={0} y={14} text="BEFORE — FIXED PRICE" tone="muted" />
+        <LaneLabel x={0} y={14} text="Before: fixed price" tone="muted" />
         <Node x={0} y={26} label="Browse" sub="catalog" tone="muted" />
         <Arrow x1={132} y1={46} x2={152} y2={46} />
         <Node x={156} y={26} label="Add to cart" tone="muted" />
@@ -81,12 +81,12 @@ function TempusDiagram() {
         <Node x={468} y={26} label="Admin ships" tone="muted" />
 
         <text x={0} y={100} className="pdg__note">
-          Price set by one side only — a rare piece can sell under its value.
+          Price set by the seller, so a rare piece can sell below its value.
         </text>
 
         <line x1={0} y1={116} x2={700} y2={116} className="pdg__divider" />
 
-        <LaneLabel x={0} y={140} text="AFTER — AUCTION" tone="accent" />
+        <LaneLabel x={0} y={140} text="After: auction" tone="accent" />
         <Node x={0} y={152} label="Admin opens lot" sub="start + end time" tone="accent" />
         <Arrow x1={132} y1={172} x2={152} y2={172} />
         <Node x={156} y={152} label="Bidders compete" tone="accent" />
@@ -102,7 +102,7 @@ function TempusDiagram() {
         </text>
       </svg>
       <figcaption className="pdg__caption">
-        Selling model before and after — drawn from the AS-IS / TO-BE activity diagrams.
+        Selling model before and after, based on the AS-IS and TO-BE activity diagrams.
       </figcaption>
     </figure>
   );
@@ -115,8 +115,8 @@ function SigmaDiagram() {
       <svg viewBox="0 0 700 232" className="pdg__svg" role="img" aria-label="Full IRS cycle from student submission to advisor approval and monitoring">
         <Defs />
 
-        <LaneLabel x={0} y={22} text="STUDENT" tone="muted" />
-        <LaneLabel x={286} y={22} text="ACADEMIC ADVISOR — MY MODULE" tone="accent" />
+        <LaneLabel x={0} y={22} text="Student" tone="muted" />
+        <LaneLabel x={286} y={22} text="Academic advisor (my module)" tone="accent" />
 
         {/* main path */}
         <Node x={0} y={36} w={128} h={44} label="Fill IRS" sub="each semester" tone="muted" />
@@ -143,11 +143,11 @@ function SigmaDiagram() {
           An advisor carries a whole cohort, so routine approvals clear in bulk
         </text>
         <text x={0} y={226} className="pdg__note">
-          and the recap surfaces the students who still have not filed.
+          and the recap shows the students who have not submitted yet.
         </text>
       </svg>
       <figcaption className="pdg__caption">
-        The full IRS cycle. The advisor side — requirements SRS-IRS-005 to 008 — is the part I built.
+        The full study plan (IRS) cycle. I built the advisor side.
       </figcaption>
     </figure>
   );
@@ -160,13 +160,13 @@ function SippDiagram() {
       <svg viewBox="0 0 700 250" className="pdg__svg" role="img" aria-label="Legacy rebuild and MANTRA identity validation">
         <Defs />
 
-        <LaneLabel x={0} y={14} text="LEGACY" tone="muted" />
-        <Node x={0} y={26} w={190} label="Native PHP workflow" sub="identity typed by hand" tone="muted" />
+        <LaneLabel x={0} y={14} text="Legacy" tone="muted" />
+        <Node x={0} y={26} w={190} label="Old PHP system" sub="identity typed by hand" tone="muted" />
 
         <Arrow x1={194} y1={46} x2={238} y2={46} />
         <text x={198} y={38} className="pdg__edge">rebuild</text>
 
-        <LaneLabel x={242} y={14} text="REBUILT ON LARAVEL" tone="accent" />
+        <LaneLabel x={242} y={14} text="Rebuilt on Laravel" tone="accent" />
         <Node x={242} y={26} w={170} label="Training management" tone="accent" />
         <Node x={242} y={76} w={170} label="Participant validation" tone="accent" />
         <Node x={242} y={126} w={170} label="Certificates" tone="accent" />
@@ -178,7 +178,7 @@ function SippDiagram() {
         <Arrow x1={416} y1={146} x2={462} y2={146} />
         <Node x={466} y={126} w={150} label="Date guard" sub="no early certificates" tone="amber" />
 
-        <text x={0} y={226} className="pdg__note">
+        <text x={0} y={242} className="pdg__note">
           Records start correct instead of being corrected later.
         </text>
       </svg>
