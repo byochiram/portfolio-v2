@@ -17,7 +17,7 @@ const franklin = localFont({
   variable: "--font-sans",
 });
 
-const TITLE = "Rosidah Rahmati · Software Engineer";
+const TITLE = "Rosidah Rahmati · Portfolio";
 const DESCRIPTION =
   "Software engineer who builds web systems end to end, from requirements and database design to testing and user training.";
 
