@@ -39,6 +39,8 @@ const nextConfig: NextConfig = {
     // remote host is the exact configuration the Image Optimizer DoS advisory
     // (GHSA-9g9p-9gw9-jx7f) needs, so the whole remote-fetch surface is gone.
     formats: ["image/avif", "image/webp"],
+    // 90 is used for the hero photo, which is shown large.
+    qualities: [75, 90],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
   async headers() {
@@ -54,12 +56,17 @@ const nextConfig: NextConfig = {
           { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
         ],
       },
-      {
-        source: "/_next/static/(.*)",
-        headers: [
-          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
-        ],
-      },
+      // Production file names carry a content hash, so they can be cached for
+      // good. `next dev` reuses the same names after an edit (app_….css), and an
+      // immutable header there pins the browser to a stale stylesheet.
+      ...(dev
+        ? []
+        : [
+            {
+              source: "/_next/static/(.*)",
+              headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+            },
+          ]),
     ];
   },
 };
