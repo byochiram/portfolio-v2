@@ -170,7 +170,7 @@ a:hover > .arrow, button:hover .arrow { transform: translate(2px, -2px); }
   overflow: hidden;
   background: var(--mint);
   transition: transform .6s cubic-bezier(.76, 0, .24, 1);
-  animation: intro-fallback 0s linear 3s forwards;
+  animation: intro-fallback 0s linear 4s forwards;
 }
 .intro-done .intro { display: none; }
 .intro--leaving { transform: translateY(-100%); }
@@ -182,7 +182,7 @@ a:hover > .arrow, button:hover .arrow { transform: translate(2px, -2px); }
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.045em;
-  animation: intro-word .22s cubic-bezier(.2, .75, .3, 1);
+  animation: intro-word .32s cubic-bezier(.2, .75, .3, 1);
 }
 .intro__counter {
   position: absolute;

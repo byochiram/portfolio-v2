@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 const greetings = ["HALO.", "你好.", "こんにちは.", "HELLO."];
 
 /**
- * Four quick greetings before the page (about 1.5 seconds), once per browser session. The
+ * Four greetings before the page (about 2.5 seconds), once per browser session. The
  * curtain is in the server HTML, so it covers the page from the first paint;
  * the inline script in the layout marks a returning visit (or a shared case
  * link) as done before paint, and CSS then leaves the curtain out.
@@ -62,12 +62,12 @@ export default function Intro() {
         timer = window.setTimeout(() => {
           setIndex(word + 1);
           show(word + 1);
-        }, 220);
+        }, 420);
       } else {
         timer = window.setTimeout(() => {
           lift();
           timer = window.setTimeout(finish, 620);
-        }, 380);
+        }, 700);
       }
     };
     show(0);
