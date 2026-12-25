@@ -3,13 +3,13 @@
 import { KeyboardEvent, MouseEvent, useRef, useState } from "react";
 import Image from "next/image";
 
-type GalleryProps = { title: string; shots: string[]; captions?: string[] };
+type GalleryProps = { title: string; shots: string[]; captions?: string[]; fictional?: boolean };
 
 /**
  * Numbered thumbnails; a click opens the full screen. Captions are not printed
  * under each thumbnail: they show in the viewer and serve as alt text.
  */
-export default function Gallery({ title, shots, captions }: GalleryProps) {
+export default function Gallery({ title, shots, captions, fictional }: GalleryProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [current, setCurrent] = useState<number | null>(null);
 
@@ -31,6 +31,10 @@ export default function Gallery({ title, shots, captions }: GalleryProps) {
 
   return (
     <>
+      {/* Company screens: said once above the thumbnails, and again on every enlarged screen. */}
+      {fictional ? (
+        <p className="gallery__note">Shown with permission. Names, customers and job orders are fictional.</p>
+      ) : null}
       <ul className={shots.length === 1 ? "gallery gallery--single" : "gallery"}>
         {shots.map((shot, index) => (
           <li key={shot}>
@@ -62,6 +66,7 @@ export default function Gallery({ title, shots, captions }: GalleryProps) {
               <span>
                 {/* Captions are only the images' alt text, so every gallery reads alike. */}
                 <b>{current + 1} / {shots.length}</b>
+                {fictional ? <em className="viewer__tag">Fictional data</em> : null}
               </span>
               {shots.length > 1 ? (
                 <>

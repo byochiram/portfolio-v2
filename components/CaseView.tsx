@@ -111,7 +111,7 @@ export default function CaseView({
   }
   tabs.push({
     name: "Gallery",
-    content: <Gallery title={project.title} shots={shots} captions={project.captions} />,
+    content: <Gallery title={project.title} shots={shots} captions={project.captions} fictional={project.fictionalData} />,
   });
 
   const [active, setActive] = useState(0);

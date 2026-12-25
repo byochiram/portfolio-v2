@@ -56,6 +56,8 @@ export type Project = {
   captions?: string[];
   /** Shown when a project cannot simply be opened in a browser. */
   access?: string;
+  /** The screens hold made-up data; the gallery and its viewer say so. */
+  fictionalData?: boolean;
   /** Only for the Selected work panels on the home page. */
   feature?: {
     /** Short label above the title, such as the system's internal name. */
@@ -245,6 +247,7 @@ export const portfolio = {
         },
       ],
       access: "Shown with permission. Names, customers and job orders in the screens are fictional.",
+      fictionalData: true,
     },
     {
       slug: "production-tracking",
@@ -319,6 +322,7 @@ export const portfolio = {
         },
       ],
       access: "Shown with permission. Names, customers and job orders in the screens are fictional.",
+      fictionalData: true,
     },
     {
       slug: "tempus-auctions",
