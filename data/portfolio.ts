@@ -241,7 +241,7 @@ export const portfolio = {
         },
         {
           phase: "Hand over",
-          did: "Trained 7 Quality staff (5 inspectors and 2 admins) across 2 shifts and handed the app over to the team.",
+          did: "Trained 7 Quality staff across 2 shifts and handed the app over to the team.",
         },
       ],
       access: "Shown with permission. Names, customers and job orders in the screens are fictional.",
