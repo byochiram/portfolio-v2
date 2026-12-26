@@ -35,7 +35,8 @@ export type Project = {
   tags: string[];
   liveUrl: string;
   repoUrl: string;
-  previewUrl: string;
+  /** Left out for company systems whose screens cannot be shown. */
+  previewUrl?: string;
   screenshots?: string[];
   kind: "Web App" | "Game" | "Data";
   gameUrl?: string;
@@ -178,7 +179,6 @@ export const portfolio = {
         label: "QAAPP · Quality team",
         headline: "Inspectors fill in every check on a tablet or phone, and each sheet still prints like its paper original.",
         scope: ["Inspection forms", "Link to production", "Sign-off and change log", "Paper-identical print", "Rules in the database"],
-        phone: { src: "/projects/quality/joint-form-phone.dad32e3c.webp", width: 760, height: 1645 },
       },
       description:
         "An inspection system that replaces the Quality team's paper forms. Inspectors record every joint, connector and protector on a tablet or phone, an admin checks the sheet, and each sheet still prints like the paper original.",
@@ -193,23 +193,6 @@ export const portfolio = {
       tags: ["Laravel", "React", "TypeScript", "PostgreSQL"],
       liveUrl: "#",
       repoUrl: "#",
-      previewUrl: "/projects/quality/dashboard.76165094.webp",
-      screenshots: [
-        "/projects/quality/dashboard.76165094.webp",
-        "/projects/quality/job-orders.ad358062.webp",
-        "/projects/quality/bjo-detail.11189fb7.webp",
-        "/projects/quality/joint-form.89347b32.webp",
-        "/projects/quality/joint-form-phone.dad32e3c.webp",
-        "/projects/quality/change-log.62643a22.webp",
-      ],
-      captions: [
-        "Dashboard: drafts to continue, sheets waiting for a check, and what each shift filled in.",
-        "Job orders pulled from production, filtered by number, customer, process or status.",
-        "One job order: its forms, the progress of each, and the sheet behind it.",
-        "Filling in a joint: both ends side by side. Values that came from production are marked.",
-        "The same form on a phone.",
-        "Change log: every correction with who made it, when and why.",
-      ],
       kind: "Web App",
       role: "End to end, from requirements to handover",
       problem:
@@ -247,8 +230,7 @@ export const portfolio = {
           did: "Trained 7 Quality staff across 2 shifts and handed the app over to the team.",
         },
       ],
-      access: "Shown with permission. Names, customers and job orders in the screens are fictional.",
-      fictionalData: "Shown with permission. Names, customers and job orders are fictional.",
+      access: "Internal company system, not open to the public, so its screens are not shown.",
     },
     {
       slug: "production-tracking",
@@ -274,23 +256,6 @@ export const portfolio = {
       tags: ["Python", "Django", "PostgreSQL", "Bootstrap"],
       liveUrl: "#",
       repoUrl: "#",
-      previewUrl: "/projects/production/tracking-hours.79ac5bbc.webp",
-      screenshots: [
-        "/projects/production/tracking-hours.79ac5bbc.webp",
-        "/projects/production/job-operation.6e58964d.webp",
-        "/projects/production/connector-tracking.88e67b26.webp",
-        "/projects/production/operator-form.fc1b0e30.webp",
-        "/projects/production/rework-scrap.a2559f67.webp",
-        "/projects/production/finish-shift.e332f841.webp",
-      ],
-      captions: [
-        "Tracking Hours: total hours of a job order, split by operation and by how they were recorded.",
-        "Job Operation: the operations of a job order and how each one records its hours.",
-        "Connector Tracking: each connector from threading to welding onto the pipe.",
-        "Operator form on a tablet: order, operation and joint first, then start and stop.",
-        "A shift record with several passes, rework and scrap. Each pass keeps its history.",
-        "Finish page: hours from the records against booked hours, with the difference to explain.",
-      ],
       kind: "Web App",
       role: "Joined the team on a live system",
       problem:
@@ -322,8 +287,7 @@ export const portfolio = {
           did: "Ran the OEE report with the old and the new code on a backup copy of the live database, and released only when every shift matched.",
         },
       ],
-      access: "Shown with permission. Names, customers and job orders in the screens are fictional.",
-      fictionalData: "Shown with permission. Names, customers and job orders are fictional.",
+      access: "Internal company system, not open to the public, so its screens are not shown.",
     },
     {
       slug: "tempus-auctions",

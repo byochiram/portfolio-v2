@@ -93,18 +93,20 @@ export default function Home() {
                       <p className="feature__cta" aria-hidden="true">Read the case <Arrow kind="next" /></p>
                     </div>
                   </div>
-                  <div className="feature__shot">
-                    <Image
-                      src={project.cover ?? project.previewUrl}
-                      alt=""
-                      width={1600}
-                      height={1000}
-                      sizes="(max-width: 860px) 92vw, 520px"
-                    />
-                    {project.feature?.phone ? (
-                      <Image className="feature__phone" {...project.feature.phone} alt="" sizes="(max-width: 860px) 30vw, 120px" />
-                    ) : null}
-                  </div>
+                  {project.cover ?? project.previewUrl ? (
+                    <div className="feature__shot">
+                      <Image
+                        src={(project.cover ?? project.previewUrl)!}
+                        alt=""
+                        width={1600}
+                        height={1000}
+                        sizes="(max-width: 860px) 92vw, 520px"
+                      />
+                      {project.feature?.phone ? (
+                        <Image className="feature__phone" {...project.feature.phone} alt="" sizes="(max-width: 860px) 30vw, 120px" />
+                      ) : null}
+                    </div>
+                  ) : null}
                 </article>
               ))}
             </div>

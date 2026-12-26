@@ -87,7 +87,10 @@ export default function CaseView({
   // leads to the first one (index -1 + 1).
   const index = listedProjects.findIndex(({ slug }) => slug === project.slug);
   const next = listedProjects[(index + 1) % listedProjects.length];
-  const shots = project.screenshots?.length ? project.screenshots : [project.cover ?? project.previewUrl];
+  // Company systems whose screens cannot be shown have no images, and no Gallery tab.
+  const shots = project.screenshots?.length
+    ? project.screenshots
+    : [project.cover ?? project.previewUrl].filter((src): src is string => Boolean(src));
 
   const tabs: { name: string; content: ReactNode }[] = [{ name: "Overview", content: <Overview project={project} /> }];
   if (project.process?.length) {
@@ -109,10 +112,12 @@ export default function CaseView({
       ),
     });
   }
-  tabs.push({
-    name: "Gallery",
-    content: <Gallery title={project.title} shots={shots} captions={project.captions} fictional={project.fictionalData} />,
-  });
+  if (shots.length) {
+    tabs.push({
+      name: "Gallery",
+      content: <Gallery title={project.title} shots={shots} captions={project.captions} fictional={project.fictionalData} />,
+    });
+  }
 
   const [active, setActive] = useState(0);
   const [compact, setCompact] = useState(false);

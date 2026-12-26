@@ -11,7 +11,8 @@ import Arrow from "@/components/Arrow";
 /** The other projects as an index: one row each, opening its case. On a
  *  laptop the screenshot follows the pointer; on a phone it sits in the row.
  *  A short, chosen list (see `otherProjects`), so it needs no filters.
- *  A game row also has a Play link; the rest of the row still opens the case. */
+ *  A game row also has a Play link; the rest of the row still opens the case.
+ *  Every project listed here has a preview; only company systems go without. */
 export default function ProjectList() {
   const open = useOpenCase();
   const [hovered, setHovered] = useState<string | null>(null);
@@ -44,7 +45,7 @@ export default function ProjectList() {
           <li className="index__row" key={project.slug} onMouseEnter={() => setHovered(project.slug)}>
             <span className="index__no">{String(index + 1).padStart(2, "0")}</span>
             <span className="index__thumb">
-              <Image src={project.cover ?? project.previewUrl} alt="" width={320} height={200} sizes="96px" />
+              <Image src={(project.cover ?? project.previewUrl)!} alt="" width={320} height={200} sizes="96px" />
             </span>
             <h3 className="index__title">
               {/* Stretches over the whole row. */}
@@ -71,7 +72,7 @@ export default function ProjectList() {
           <Image
             key={project.slug}
             className={hovered === project.slug ? "is-on" : undefined}
-            src={project.cover ?? project.previewUrl}
+            src={(project.cover ?? project.previewUrl)!}
             alt=""
             width={640}
             height={400}
